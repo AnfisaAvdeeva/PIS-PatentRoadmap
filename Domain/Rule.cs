@@ -2,12 +2,17 @@ namespace PatentRoadmap.Domain;
 
 public class Rule
 {
-    public string Message { get; set; }
     public int DaysAfterEntry { get; set; }
+    public string Message { get; set; }
+    public Func<Questionnaire, bool> Condition { get; set; }
 
-    public Rule(string message, int daysAfterEntry)
+    public Rule(
+        int daysAfterEntry,
+        string message,
+        Func<Questionnaire, bool> condition)
     {
-        Message = message;
         DaysAfterEntry = daysAfterEntry;
+        Message = message;
+        Condition = condition;
     }
 }
